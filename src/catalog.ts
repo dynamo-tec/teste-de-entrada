@@ -15,8 +15,11 @@ export const CATALOG: CatalogItem[] = [
  * Os itens do catálogo cujo nome contém o termo, sem diferenciar maiúsculas de minúsculas e sem
  * contar os espaços em volta do termo. Um termo com menos de dois caracteres não encontra nada.
  */
+
 export function searchCatalog(term: string): CatalogItem[] {
-  if (term.length < 2) return [];
   const wanted = term.trim().toLowerCase();
+
+  if (wanted.length < 2) return [];
   return CATALOG.filter((item) => item.name.toLowerCase().includes(wanted));
 }
+
