@@ -24,5 +24,8 @@ describe("searchCatalog", () => {
   it("não encontra nada quando a busca contém apenas espaços", () => {
     expect(names("   ")).toEqual([]);
   });
+  it("não encontra nada quando a busca contém uma letra entre espaços", () => {
+    expect(names(" c ")).toEqual([]);
+  });
 
 });
