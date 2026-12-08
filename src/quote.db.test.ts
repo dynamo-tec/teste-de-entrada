@@ -38,6 +38,23 @@ describe("publicQuote", () => {
       "Fonte de alimentação",
       "Instalação",
     ]);
-    expect(JSON.stringify(quote)).not.toContain("85");
+
+    expect(quote).toEqual([
+      {
+        id: expect.any(String),
+        description: "Câmera externa",
+        quantity: 2,
+      },
+      {
+        id: expect.any(String),
+        description: "Fonte de alimentação",
+        quantity: 1,
+      },
+      {
+        id: expect.any(String),
+        description: "Instalação",
+        quantity: 1,
+      },
+    ]);
   });
 });
